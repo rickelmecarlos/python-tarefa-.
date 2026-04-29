@@ -1,0 +1,50 @@
+def programa_tarefas():
+    tarefas = []
+
+    while True:
+        print("\n--- GERENCIADOR DE TAREFAS ---")
+        print("1. Adicionar tarefa")
+        print("2. Visualizar tarefas")
+        print("3. Concluir tarefa")
+        print("4. Remover tarefa")
+        print("5. Sair")
+        
+        opcao = input("\nEscolha uma opção: ")
+
+        if opcao == "1":
+            nome = input("Digite a descrição da tarefa: ")
+            # Armazenamos como uma sublista: [descrição, status]
+            tarefas.append([nome, "Pendente"])
+            print("Tarefa adicionada!")
+
+        elif opcao == "2":
+            print("\nSUA LISTA:")
+            if not tarefas:
+                print("Nenhuma tarefa cadastrada.")
+            for i, tarefa in enumerate(tarefas):
+                print(f"{i + 1}. [{tarefa[1]}] {tarefa[0]}")
+
+        elif opcao == "3":
+            idx = int(input("Número da tarefa a concluir: ")) - 1
+            if 0 <= idx < len(tarefas):
+                tarefas[idx][1] = "Concluída"
+                print("Tarefa marcada como feita!")
+            else:
+                print("Número inválido.")
+
+        elif opcao == "4":
+            idx = int(input("Número da tarefa a remover: ")) - 1
+            if 0 <= idx < len(tarefas):
+                removida = tarefas.pop(idx)
+                print(f"Tarefa '{removida[0]}' removida.")
+            else:
+                print("Número inválido.")
+
+        elif opcao == "5":
+            print("Encerrando programa...")
+            break
+        else:
+            print("Opção inválida, tente novamente.")
+
+if __name__ == "__main__":
+    programa_tarefas()
